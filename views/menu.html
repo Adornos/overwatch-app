@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+    {% block title %}
+        Menu | Overwatch
+    {% endblock %}
+
+{%block content %}
+
+<section class="menu-page">
+  <header class="menu-header">
+    <h1>Menu</h1>
+
+    <nav class="menu-tabs">
+      <a
+        href="{{ url_for('heroes_menu') }}"
+        class="{% if menu_type == 'heroes' %}active{% endif %}"
+      >
+        Heroes
+      </a>
+
+      <a
+        href="{{ url_for('maps_menu') }}"
+        class="{% if menu_type == 'maps' %}active{% endif %}"
+      >
+        Maps
+      </a>
+
+      <a
+        href="{{ url_for('gamemodes_menu') }}"
+        class="{% if menu_type == 'gamemodes' %}active{% endif %}"
+      >
+        Gamemodes
+      </a>
+    </nav>
+  </header>
+
+  <!-- HEROIS -->
+
+  {% if menu_type == "heroes" %}
+
+  <div class="item-grid">
+    {% for hero in items %}
+
+    <a href="{{ url_for('hero', hero_key=hero.key) }}" class="hero-card">
+      <div class="hero-card-image">
+        <img src="{{ hero.portrait }}" alt="{{ hero.name }}" />
+      </div>
+
+      <div class="hero-card-content">
+        <h2>{{ hero.name }}</h2>
+
+        <span> {{ hero.role }} </span>
+      </div>
+    </a>
+
+    {% endfor %}
+  </div>
+
+  <!-- MAPAS -->
+
+  {% elif menu_type == "maps" %}
+
+  <div class="item-grid">
+    {% for map in items %}
+
+    <span href="" class="map-card">
+      <div class="map-card-image">
+        <img src="{{ map.screenshot }}" alt="{{ map.name }}" />
+      </div>
+
+      <div class="map-card-content">
+        <h2>{{ map.name }}</h2>
+
+        <span> {{ map.location }} </span>
+      </div>
+    </span>
+
+    {% endfor %}
+  </div>
+
+  <!-- GAMEMODES -->
+
+  {% elif menu_type == "gamemodes" %}
+
+  <div class="item-grid">
+    {% for gamemode in items %}
+
+    <span
+      href=""
+      class="gamemode-card"
+    >
+      <div class="gamemode-card-image">
+        <img src="{{ gamemode.icon }}" alt="{{ gamemode.name }}" />
+      </div>
+
+      <div class="gamemode-card-content">
+        <h2>{{ gamemode.name }}</h2>
+
+        <p>{{ gamemode.description }}</p>
+      </div>
+    </span>
+
+    {% endfor %}
+  </div>
+
+  {% endif %}
+</section>
+
+{% endblock %}

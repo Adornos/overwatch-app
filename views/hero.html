@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+    {% block title %} 
+        {{ hero.name }} | Overwatch 
+    {% endblock %} 
+
+{% block content %}
+
+<article class="hero-page">
+  <!-- HERO HEADER -->
+  <section class="hero-header">
+    <div class="hero-background">
+      {% if hero.backgrounds %} {% set background = hero.backgrounds[-1] %}
+
+      <img src="{{ background.url }}" alt="{{ hero.name }}" />
+
+      {% endif %}
+
+      <div class="hero-background-overlay"></div>
+    </div>
+
+    <div class="hero-header-content">
+      <img
+        class="hero-portrait"
+        src="{{ hero.portrait }}"
+        alt="{{ hero.name }}"
+      />
+
+      <div class="hero-title">
+        <span class="hero-role"> {{ hero.role }} </span>
+
+        <h1>{{ hero.name }}</h1>
+
+        {% if hero.subrole %}
+        <span class="hero-subrole"> {{ hero.subrole }} </span>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- DESCRICAO -->
+  <section class="hero-description">
+    <p>{{ hero.description }}</p>
+  </section>
+
+  <!-- INFORMACAO -->
+  <section class="hero-information">
+    <h2>Informações</h2>
+
+    <div class="information-grid">
+      <div class="information-item">
+        <span>Localização</span>
+        <strong>{{ hero.location }}</strong>
+      </div>
+
+      <div class="information-item">
+        <span>Idade</span>
+        <strong>{{ hero.age }}</strong>
+      </div>
+
+      <div class="information-item">
+        <span>Aniversário</span>
+        <strong>{{ hero.birthday }}</strong>
+      </div>
+
+      <div class="information-item">
+        <span>Função</span>
+        <strong>{{ hero.role }}</strong>
+      </div>
+
+      <div class="information-item">
+        <span>Subfunção</span>
+        <strong>{{ hero.subrole }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATRIBUTOS -->
+  <section class="hero-hitpoints">
+    <h2>Atributos</h2>
+
+    <div class="hitpoints-grid">
+      <div>
+        <span>Health</span>
+        <strong>{{ hero.hitpoints.health }}</strong>
+      </div>
+
+      <div>
+        <span>Armor</span>
+        <strong>{{ hero.hitpoints.armor }}</strong>
+      </div>
+
+      <div>
+        <span>Shields</span>
+        <strong>{{ hero.hitpoints.shields }}</strong>
+      </div>
+
+      <div>
+        <span>Total</span>
+        <strong>{{ hero.hitpoints.total }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section class="hero-abilities">
+    <h2>Habilidades</h2>
+
+    <div class="abilities-list">
+      {% for ability in hero.abilities %}
+
+      <article class="ability-card">
+        <div class="ability-icon">
+          <img src="{{ ability.icon }}" alt="{{ ability.name }}" />
+        </div>
+
+        <div class="ability-content">
+          <h3>{{ ability.name }}</h3>
+
+          <p>{{ ability.description }}</p>
+        </div>
+
+        {% if ability.video %}
+
+        <a
+          href="{{ ability.video.link.mp4 }}"
+          target="_blank"
+          class="ability-video"
+        >
+          Vídeo
+        </a>
+
+        {% endif %}
+      </article>
+
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- PERKS -->
+  {% if hero.perks %}
+
+  <section class="hero-perks">
+    <h2>Perks</h2>
+
+    {% if hero.perks.minor %}
+
+    <div class="perk-group">
+      <h3>Minor</h3>
+
+      <div class="perk-grid">
+        {% for perk in hero.perks.minor %}
+
+        <article class="perk-card">
+          <img src="{{ perk.icon }}" alt="{{ perk.name }}" />
+
+          <div>
+            <h4>{{ perk.name }}</h4>
+            <p>{{ perk.description }}</p>
+          </div>
+        </article>
+
+        {% endfor %}
+      </div>
+    </div>
+
+    {% endif %} {% if hero.perks.major %}
+
+    <div class="perk-group">
+      <h3>Major</h3>
+
+      <div class="perk-grid">
+        {% for perk in hero.perks.major %}
+
+        <article class="perk-card">
+          <img src="{{ perk.icon }}" alt="{{ perk.name }}" />
+
+          <div>
+            <h4>{{ perk.name }}</h4>
+            <p>{{ perk.description }}</p>
+          </div>
+        </article>
+
+        {% endfor %}
+      </div>
+    </div>
+
+    {% endif %}
+  </section>
+
+  {% endif %}
+
+  <!-- STADIUM -->
+  {% if hero.stadium_powers %}
+
+  <section class="hero-stadium">
+    <h2>Stadium Powers</h2>
+
+    <div class="stadium-grid">
+      {% for power in hero.stadium_powers %}
+
+      <article class="stadium-card">
+        <img src="{{ power.icon }}" alt="{{ power.name }}" />
+
+        <h3>{{ power.name }}</h3>
+
+        <p>{{ power.description }}</p>
+      </article>
+
+      {% endfor %}
+    </div>
+  </section>
+
+  {% endif %}
+
+  <!-- HISTÓRIA -->
+  {% if hero.story %}
+
+  <section class="hero-story">
+    <h2>História</h2>
+
+    <p class="story-summary">{{ hero.story.summary }}</p>
+
+    {% if hero.story.media %}
+
+    <a href="{{ hero.story.media.link }}" target="_blank" class="story-media">
+      Ver mídia da história
+    </a>
+
+    {% endif %} {% if hero.story.chapters %}
+
+    <div class="story-chapters">
+      {% for chapter in hero.story.chapters %}
+
+      <article class="story-chapter">
+        {% if chapter.picture %}
+
+        <img src="{{ chapter.picture }}" alt="{{ chapter.title }}" />
+
+        {% endif %}
+
+        <div>
+          <h3>{{ chapter.title }}</h3>
+
+          <p>{{ chapter.content }}</p>
+        </div>
+      </article>
+
+      {% endfor %}
+    </div>
+
+    {% endif %}
+  </section>
+
+  {% endif %}
+</article>
+
+{% endblock %}
